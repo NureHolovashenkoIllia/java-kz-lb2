@@ -1,0 +1,91 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>${not empty pageTitle ? pageTitle : 'User Management'}</title>
+
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f8f8f8; }
+        tr:nth-child(even) { background-color: #fdfdfd; }
+
+        .user-bar { background-color: #333; color: #fff; padding: 10px 20px; text-align: right; }
+        .user-bar a { color: #4a90e2; text-decoration: none; }
+        .user-bar a:hover { text-decoration: underline; }
+
+        .admin-nav {
+            background-color: #e9ecef;
+            padding: 10px 0;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        .admin-nav a {
+            display: inline-block;
+            padding: 8px 20px;
+            text-decoration: none;
+            color: #495057;
+            font-weight: 500;
+            border-radius: 5px;
+            margin: 0 5px;
+        }
+        .admin-nav a:hover {
+            background-color: #ddd;
+        }
+        .admin-nav a.active {
+            background-color: #007bff;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .actions a { margin-right: 10px; text-decoration: none; }
+        .actions .edit { color: #007bff; }
+        .actions .delete { color: #dc3545; }
+
+        .btn { display: inline-block; padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; border: none; cursor: pointer; }
+        .btn-danger { background-color: #dc3545; }
+        .btn:hover { opacity: 0.9; }
+
+        form { max-width: 500px; }
+        form div { margin-bottom: 15px; }
+        form label { display: block; margin-bottom: 5px; font-weight: bold; }
+        form input[type="text"], form input[type="password"], form select {
+            width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        .error { color: red; font-weight: bold; padding: 10px; border: 1px solid red; border-radius: 5px; background-color: #ffeaea; }
+    </style>
+</head>
+<body>
+
+<c:if test="${not empty sessionScope.currentUser}">
+<div class="user-bar">
+    Ви увійшли як [<strong>${sessionScope.currentUser.role.displayValue}</strong>]
+    <strong>${sessionScope.currentUser.fullName}</strong>,
+    <a href="${ctx}/logout">logout</a>
+</div>
+</c:if>
+
+<c:if test="${sessionScope.currentUser.role == 'ADMIN'}">
+<div class="admin-nav">
+    <c:set var="currentPath" value="${pageContext.request.servletPath}" />
+
+    <a href="${ctx}/users/list"
+       class="${currentPath.startsWith('/users/') ? 'active' : ''}">
+        Керування користувачами
+    </a>
+    <a href="${ctx}/teams/list"
+       class="${currentPath.startsWith('/teams/') ? 'active' : ''}">
+        Керування командами
+    </a>
+</div>
+</c:if>
+
+<div class="container">
